@@ -1,0 +1,118 @@
+## 📝 TODO API – FastAPI + PostgreSQL + Docker
+
+API REST para administrar tareas con autenticación JWT.
+
+---
+
+# 🚀 Tecnologías
+
+- Python 3.11
+- FastAPI
+- PostgreSQL
+- SQLAlchemy
+- Alembic (migraciones)
+- Docker & Docker Compose
+- JWT para autenticación
+
+---
+
+# 📦 Requisitos
+
+- Docker & Docker Compose instalados
+- Python 3.11 (solo si quieres ejecutar local sin Docker)
+
+---
+
+## 🛠 Levantar el proyecto con Docker
+
+1. Clona el repositorio:
+
+bash
+$ git clone <>
+$ cd <>
+Levanta los servicios:
+
+bash
+$ docker-compose up --build
+La API estará disponible en: http://localhost:8000
+Swagger UI para probar endpoints: http://localhost:8000/docs
+
+# ⚙️ Variables de entorno
+Configurar en .env (opcional):
+POSTGRES_USER=postgres
+POSTGRES_PASSWORD=password
+POSTGRES_DB=todoapp
+DATABASE_URL=postgresql://postgres:${PASSWORD}@db:5432/todoapp
+
+
+# 🔑 Autenticación
+Se usa JWT.
+Endpoints protegidos requieren Authorization: Bearer <token>.
+Obtener token en /auth/login.
+
+# 📌 Endpoints principales
+Se incluye un test_api.bat para automatizado para probar los endpoints
+Crear usuario
+bash
+Copiar código
+curl -X POST http://localhost:8000/auth/register \
+-H "Content-Type: application/json" \
+-d '{"username": "jon", "password": "1234"}'
+
+Login
+bash
+Copiar código
+curl -X POST http://localhost:8000/auth/login \
+-H "Content-Type: application/x-www-form-urlencoded" \
+-d "username=jon&password=1234"
+Respuesta:
+
+json
+Copiar código
+{
+  "access_token": "<JWT_TOKEN>",
+  "token_type": "bearer"
+}
+
+Crear tarea
+bash
+Copiar código
+curl -X POST http://localhost:8000/tasks \
+-H "Content-Type: application/json" \
+-H "Authorization: Bearer <JWT_TOKEN>" \
+-d '{"title": "Mi tarea", "description": "Descripción"}'
+
+Listar tareas
+bash
+Copiar código
+curl -X GET http://localhost:8000/tasks \
+-H "Authorization: Bearer <JWT_TOKEN>"
+
+Obtener tarea por ID
+bash
+Copiar código
+curl -X GET http://localhost:8000/tasks/1 \
+-H "Authorization: Bearer <JWT_TOKEN>"
+
+Actualizar tarea
+bash
+Copiar código
+curl -X PUT http://localhost:8000/tasks/1 \
+-H "Content-Type: application/json" \
+-H "Authorization: Bearer <JWT_TOKEN>" \
+-d '{"status": true, "title": "Nueva tarea"}'
+
+Eliminar tarea
+bash
+Copiar código
+curl -X DELETE http://localhost:8000/tasks/1 \
+-H "Authorization: Bearer <JWT_TOKEN>"
+
+# ⚡️ Buenas prácticas incluidas
+Validación de datos con Pydantic.
+Manejo de errores (404, 400, 500).
+JWT + verificación de usuario propietario.
+Paginación para listados grandes.
+Pool de conexiones PostgreSQL optimizado.
+Docker + Docker Compose para despliegue rápido.
+

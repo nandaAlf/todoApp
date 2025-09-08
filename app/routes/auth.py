@@ -10,12 +10,12 @@ router = APIRouter(prefix="/auth", tags=["auth"])
 
 @router.post("/login")
 def login(form_data: OAuth2PasswordRequestForm = Depends(), db: Session = Depends(database.get_db)):
-    user = user_crud.get_user_by_username(db, form_data.username)
-    if not user or not verify_password(form_data.password, user.password):
+    user_db = user_crud.get_user_by_username(db, form_data.username)
+    if not user_db or not verify_password(form_data.password, user_db.password):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Credenciales inválidas")
 
-    token = create_access_token(data={"sub": str(user.id)})
-    return {"access_token": token, "token_type": "bearer"}
+    token = create_access_token(data={"sub": str(user_db.id)})
+    return {"access_token": token}
 
 @router.post("/register", response_model=schemas.UserOut)
 def register(user: schemas.UserCreate, db: Session = Depends(database.get_db)):
