@@ -23,26 +23,26 @@ API REST para administrar tareas con autenticación JWT.
 
 ---
 
-## 🛠 Levantar el proyecto con Docker
-
-1. Clona el repositorio:
-
-bash
-$ git clone <>
-$ cd <>
-Levanta los servicios:
-
-bash
-$ docker-compose up --build
-La API estará disponible en: http://localhost:8000
-Swagger UI para probar endpoints: http://localhost:8000/docs
-
 # ⚙️ Variables de entorno
-Configurar en .env (opcional):
+Configurar en .env :
 POSTGRES_USER=postgres
 POSTGRES_PASSWORD=password
 POSTGRES_DB=todoapp
 DATABASE_URL=postgresql://postgres:${PASSWORD}@db:5432/todoapp
+
+# 🛠 Levantar el proyecto con Docker
+
+1. Clona el repositorio:
+
+bash
+$ git clone <https://github.com/nandaAlf/todoApp>
+$ cd <todoAPP>
+
+Levanta los servicios:
+bash
+$ docker-compose up --build
+La API estará disponible en: http://localhost:8000
+Swagger UI para probar endpoints: http://localhost:8000/docs
 
 
 # 🔑 Autenticación
@@ -71,7 +71,6 @@ json
 Copiar código
 {
   "access_token": "<JWT_TOKEN>",
-  "token_type": "bearer"
 }
 
 Crear tarea
